@@ -5,12 +5,15 @@ import javafx.scene.Scene;
 import javafx.stage.Stage;
 
 public class Main extends Application {
+
+    Stage window;
     @Override
     public void start(Stage stage) throws Exception{
+        window = stage;
         Parent root = FXMLLoader.load(getClass().getResource("sample.fxml"));
-        stage.setScene(new Scene(root));
-        stage.setTitle("First application");
-        stage.show();
+        window.setScene(new Scene(root,300,275));
+        window.setTitle("First application");
+        window.show();
     }
 
     public static void main(String[] args){
