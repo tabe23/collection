@@ -1,11 +1,256 @@
 @startuml
-'https://plantuml.com/sequence-diagram
+skinparam class {
+   BackgroundColor<<java>> Wheat
+   BorderColor<<java>> Tomato
+}
 
-autonumber
+hide stereotype
 
-Alice -> Bob: Authentication Request
-Bob --> Alice: Authentication Response
+package twisk{
 
-Alice -> Bob: Another authentication Request
-Alice <-- Bob: another authentication Response
+
+      package outils {
+        class FabriqueIdentifiant {
+          int noEtape
+          static FabriqueIdentifiant getInstance()
+          String getIdentifiantEtape()
+        }
+
+        class TailleComposants {
+        double largeurActivite
+        double hauteurActivite
+        static TailleComposants getInstance()
+        double getLargeurActivite()
+        double getHauteurActivite()
+        void setLargeurActivite(double largeur)
+        void setHauteurActivite(double hauteur)
+        }
+
+        FabriqueIdentifiant -- "1" FabriqueIdentifiant : static
+        TailleComposants -- "1" TailleComposants : static
+
+      }
+
+      package exceptions {
+            class TwiskException extends Exception {
+                TwiskException(String message)
+
+            }
+
+          class ArcImpossibleException extends TwiskException {
+          ArcImpossibleException(String message)
+          }
+
+          class IncorrectDelaiEcartException extends TwiskException{
+          IncorrectDelaiEcartException(String message)
+          }
+      }
+
+
+
+     package vues {
+        interface EventHandler <<java>>
+
+        interface Observateur {
+          void reagir()
+        }
+
+        class VBox<<java>>
+        class HBox<<java>>
+        class EcouteurBouton{
+        EcouteurBouton(MondeIG monde)
+        void handle(ActionEvent event)
+        }
+        class Button<<java>>
+        class TilePane<<java>>
+        class Pane<<java>>
+        class Label<<java>>
+        class Line<<java>>
+        class Polyline<<java>>
+        class MenuBar<<java>>
+        class Circle<<java>>
+
+        abstract VueEtapeIG extends VBox {
+          VueEtapeIG(MondeIG monde, EtapeIG etape)
+        }
+
+        class VueActiviteIG extends VueEtapeIG {
+          VueActiviteIG(MondeIG monde, EtapeIG etape)
+
+        }
+        class VueMenu extends MenuBar implements Observateur{
+         VueMenu(MondeIG monde)
+         void reagir()
+        }
+
+
+        class VueMondeIG implements Observateur {
+          VueMondeIG(MondeIG monde)
+          void reagir()
+        }
+
+        class VuePointDeControleIG extends Circle{
+        VuePointDeControleIG(PointDeControleIG point, MondeIG monde)
+        }
+
+        class VueArcIG extends Pane{
+        VueArcIG(ArcIG arc)
+        void dessinerArc()
+        void setColor(Color color)
+        void setArrowColor(Color color)
+        ArcIG getArc()
+        Line getLigne()
+        Polyline getFleche()
+        }
+        VueArcIG --"1" Polyline
+        VueArcIG --"1" Line
+
+        class VueOutils implements Observateur {
+          VueOutils(MondeIG monde)
+          void reagir()
+        }
+     }
+
+
+
+     package mondeIG {
+       class SujetObserve {
+       SujetObserve()
+         void ajouterObservateur(Observateur v)
+         void notifierObservateurs()
+       }
+
+       class MondeIG extends SujetObserve implements Iterable{
+         MondeIG()
+         void ajouter(String type)
+         Iterator<EtapeIG> iterator()
+         int numEtapes()
+         Collection<EtapeIG> getEtapes()
+         void ajouter(PointDeControleIG pt1, PointDeControleIG pt2) throws ArcImpossibleException
+         Iterator<ArcIG> iteratorarc()
+         void selectionnerPoint(PointDeControleIG point)
+         void afficherMessageErreur(String message)
+         void gererClicEtape(EtapeIG etape)
+         void supprimerEtapesSelectionnees()
+         void renommerSelection()
+         EtapeIG getEtapeById(String id)
+         void deplacerEtape(String id, double x, double y)
+         void supprimerArcs()
+         void gererClicArc(ArcIG arc)
+         void deselectionnerAll()
+         void marquerCommeEntree()
+         void marquerCommeSortie()
+         void afficherInfos(String message)
+         void setDelai()
+         void setEcart()
+         void addDelaiToActivity(int delai) throws IncorrectDelaiEcartException
+         void addEcartToActivity(int ecart) throws IncorrectDelaiEcartException
+
+       }
+
+
+       abstract class EtapeIG implements Iterable {
+         String nom
+         String identifiant
+         int posX
+         int posY
+         int largeur
+         int hauteur
+         boolean selectionnee
+         boolean estEntree
+         boolean estSortie
+         boolean estActivite
+
+         EtapeIG(String nom, int larg, int haut)
+         boolean isEstActivite()
+         void setEstActivite(boolean estActivite)
+         boolean estEntree()
+         void setEntree(boolean estEntree)
+         boolean estSortie()
+         void setSortie(boolean estSortie)
+         String getNom()
+         String getIdentifiant()
+         int getX()
+         void setX(int x)
+         int getY()
+          void setY(int y)
+          int getLargeur()
+          void setLargeur(int largeur)
+          int getHauteur()
+          void setHauteur(int hauteur)
+          void creerPointsDeControle()
+          Iterator<PointDeControleIG> iterator()
+          getPointsDeControle()
+          void setPointsDeControle(ArrayList<PointDeControleIG> nouveauxPoints)
+          boolean estSelectionnee()
+          void toggleSelection()
+
+       }
+
+       class ActiviteIG {
+       int delai
+        int ecart
+         ActiviteIG(String nom, int larg, int haut)
+         int getDelai()
+         int getEcart()
+         void setDelai(int delai)
+         void setEcart(int ecart)
+       }
+
+       class ArcIG{
+       boolean estSelectionne
+       ArcIG(PointDeControleIG depart, PointDeControleIG arrivee)
+       PointDeControleIG getDepart()
+       PointDeControleIG getArrivee()
+       boolean relie(PointDeControleIG p1, PointDeControleIG p2)
+       boolean estSelectionne()
+       void toggleSelection()
+       String toString()
+       }
+
+       interface Iterable<EtapeIG><<java>>{
+         Iterator<EtapeIG> iterator()
+       }
+
+       class PointDeControleIG {
+       int x
+       int y
+       PointDeControleIG(int x, int y, EtapeIG etape)
+       int getX()
+       int getY()
+       void setX(int x)
+       void setY(int y)
+       }
+     }
+
+VueEtapeIG --"1" Label
+ArcIG --"2" PointDeControleIG
+EtapeIG --"*" PointDeControleIG
+PointDeControleIG --"1" EtapeIG
+VueActiviteIG --"1" HBox
+VueMondeIG --|> Pane
+VueOutils --|> TilePane
+VueOutils -- "*" Button
+
+Button -down- "*" EventHandler : "       "
+
+EcouteurBouton ..|> EventHandler
+EcouteurBouton --"1" MondeIG
+VueMenu --"1" MondeIG
+VuePointDeControleIG --"1" PointDeControleIG
+
+VueEtapeIG - "1" EtapeIG
+
+
+
+SujetObserve "1"-right "*" Observateur
+
+MondeIG --"*" EtapeIG
+MondeIG --"*" EtapeIG
+MondeIG --"1" PointDeControleIG
+MondeIG --"*" ArcIG
+MondeIG --"*" ArcIG
+EtapeIG <|-down- ActiviteIG
+
+}
 @enduml
