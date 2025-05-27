@@ -1,14 +1,24 @@
 <?xml version="1.0" encoding="UTF-8"?>
 
-<?import java.lang.*?>
-<?import java.util.*?>
-<?import javafx.scene.*?>
 <?import javafx.scene.control.*?>
 <?import javafx.scene.layout.*?>
 
-<AnchorPane xmlns="http://javafx.com/javafx"
-            xmlns:fx="http://javafx.com/fxml"
-            fx:controller="view.GlobalView"
-            prefHeight="400.0" prefWidth="600.0">
+<BorderPane xmlns:fx="http://javafx.com/fxml" fx:controller="controller.GlobalViewController" stylesheets="@style.css" fx:id="rootPane">
+    <top>
+        <VBox>
+            <Label fx:id="headerLabel" text="Collection de Sportifs" alignment="CENTER" style="-fx-font-size: 20px; -fx-font-weight: bold;" maxWidth="Infinity"/>
+            <fx:include source="MenuBar.fxml"/>
+        </VBox>
+    </top>
 
-</AnchorPane>
+    <center>
+        <ListView fx:id="sportifListView" />
+    </center>
+    <bottom>
+        <HBox fx:id="bottomSearchBar" alignment="CENTER" spacing="10" style="-fx-padding: 15;">
+            <TextField fx:id="searchField" promptText="Rechercher un sportif par nom" prefWidth="300" />
+            <Button text="Rechercher" onAction="#handleSearch" />
+        </HBox>
+    </bottom>
+
+</BorderPane>

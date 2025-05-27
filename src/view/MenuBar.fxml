@@ -1,0 +1,20 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<?import javafx.scene.control.*?>
+
+<MenuBar xmlns:fx="http://javafx.com/fxml" fx:controller="controller.MenuController">
+    <Menu text="Fichier">
+        <MenuItem fx:id="importMenuItem" text="Importer JSON"/>
+        <MenuItem fx:id="exportMenuItem" text="Sauvegarder JSON"/>
+        <SeparatorMenuItem/>
+        <MenuItem fx:id="quitMenuItem" text="Quitter" onAction="#handleQuit"/>
+    </Menu>
+    <Menu text="Paramètres">
+        <MenuItem fx:id="mode" text="Changer mode (consultation/édition)"/>
+        <MenuItem text="Nombre de vignettes"/>
+    </Menu>
+    <Menu text="Actions">
+        <MenuItem fx:id="trierparnom" text="Trier par nom"/>
+        <MenuItem fx:id="trierparannee" text="Trier par année"/>
+    </Menu>
+</MenuBar>

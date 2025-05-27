@@ -1,0 +1,106 @@
+
+.root {
+    -fx-background-color: #FFFFFF; /* White background */
+    -fx-font-family: "Segoe UI", sans-serif;
+    -fx-font-size: 13px;
+    -fx-text-fill: #333333;
+}
+
+
+.menu-bar {
+    -fx-background-color: #00BCD4; /* Cyan */
+    -fx-background-radius: 8;
+    -fx-padding: 5 10;
+    -fx-effect: dropshadow(gaussian, rgba(0,0,0,0.05), 4, 0, 0, 2);
+    -fx-font-weight: bold;
+}
+
+.menu {
+    -fx-text-fill: white;
+    -fx-font-weight: bold;
+}
+
+.menu:hover {
+    -fx-background-color: #0097A7; /* Teal Blue hover */
+}
+
+.menu-item {
+    -fx-font-weight: bold;
+    -fx-text-fill: #333333;
+}
+
+.menu-item:hover {
+    -fx-background-color: cyan;
+    -fx-text-fill: #000000;
+}
+
+
+.button {
+    -fx-background-color: #00BCD4;
+    -fx-text-fill: white;
+    -fx-font-weight: bold;
+    -fx-background-radius: 10;
+    -fx-cursor: hand;
+}
+
+.button:hover {
+    -fx-background-color: #0097A7;
+}
+
+
+#searchField {
+    -fx-background-color: white;
+    -fx-text-fill: #333333;
+    -fx-border-color: #00BCD4;
+    -fx-border-width: 1;
+    -fx-border-radius: 10;
+    -fx-background-radius: 10;
+    -fx-padding: 6;
+    -fx-font-size: 13px;
+}
+
+.list-view {
+    -fx-background-color: transparent;
+}
+
+.list-cell {
+    -fx-padding: 8;
+    -fx-background-color: transparent;
+    -fx-border-color: #DDDDDD;
+    -fx-border-width: 0 0 1 0;
+}
+
+.list-cell:hover {
+    -fx-background-color: #F0F0F0;
+}
+
+.list-cell:filled:selected {
+    -fx-background-color: #0097A7; /* Highlight */
+    -fx-text-fill: white;
+    -fx-font-weight: bold;
+}
+
+
+#bottomSearchBar {
+    -fx-background-color: #2C3E50; /* Charcoal */
+    -fx-padding: 15;
+}
+
+.bottom-section {
+    -fx-padding: 20;
+    -fx-background-color: transparent;
+}
+
+.section {
+    -fx-background-color: #f0f0f0; /* light grey */
+    -fx-padding: 10;
+    -fx-border-color: #cccccc;
+    -fx-border-radius: 5;
+    -fx-background-radius: 5;
+}
+
+.section-title {
+    -fx-font-size: 14px;
+    -fx-font-weight: bold;
+}
+
