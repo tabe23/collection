@@ -9,7 +9,7 @@ public class Main extends Application {
     public void start(Stage primaryStage) {
         Manager manager = Manager.getInstance();
         manager.setMainStage(primaryStage);
-        manager.switchScene("/view/global_view.fxml", "Collection de Sportifs");
+        manager.switchScene("/view/globalView.fxml", "Collection de Sportifs");
     }
 
     public static void main(String[] args) {

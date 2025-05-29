@@ -2,7 +2,7 @@
 
 <?import javafx.scene.control.*?>
 
-<MenuBar xmlns:fx="http://javafx.com/fxml" fx:controller="controller.MenuController">
+<MenuBar xmlns:fx="http://javafx.com/fxml" fx:controller="controller.MenuTabController">
     <Menu text="Fichier">
         <MenuItem fx:id="importMenuItem" text="Importer JSON"/>
         <MenuItem fx:id="exportMenuItem" text="Sauvegarder JSON"/>

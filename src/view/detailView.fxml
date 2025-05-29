@@ -10,7 +10,7 @@
     <top>
         <VBox>
             <Label fx:id="nameLabel" text="Collection de Sportifs" alignment="CENTER" style="-fx-font-size: 20px; -fx-font-weight: bold;" maxWidth="Infinity"/>
-            <fx:include source="MenuBar.fxml"/>
+            <fx:include source="MenuTab.fxml"/>
         </VBox>
     </top>
 

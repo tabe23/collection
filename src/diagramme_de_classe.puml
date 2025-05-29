@@ -1,256 +1,203 @@
 @startuml
 skinparam class {
    BackgroundColor<<java>> Wheat
-   BorderColor<<java>> Tomato
+   BorderColor<<java>> Black
+
+   BackgroundColor<<FXML>> Cyan
+   BorderColor<<FXML>> Black
+
+   BackgroundColor<<gson>> LightGreen
+   BorderColor<<gson>> Black
+
+   BackgroundColor<<css>> MistyRose
+   BorderColor<<css>> Crimson
 }
+
 
 hide stereotype
 
-package twisk{
+    package collectionSportifs{
 
-
-      package outils {
-        class FabriqueIdentifiant {
-          int noEtape
-          static FabriqueIdentifiant getInstance()
-          String getIdentifiantEtape()
+        package application{
+            class Manager{
+                +Stage mainStage
+                *Manager()
+                *static Manager getInstance()
+                *void setMainStage(Stage stage)
+                *Stage getMainStage()
+                *void switchScene(String fxmlPath, String title)
+            }
         }
 
-        class TailleComposants {
-        double largeurActivite
-        double hauteurActivite
-        static TailleComposants getInstance()
-        double getLargeurActivite()
-        double getHauteurActivite()
-        void setLargeurActivite(double largeur)
-        void setHauteurActivite(double hauteur)
-        }
+        package controller{
+            class DetailViewController{
+                +@FXML Label nameLabel;
+                +@FXML Label nomValue;
+                +@FXML Label nationaliteValue;
+                +@FXML Label anneeValue;
+                +@FXML Label sport;
+                +@FXML ImageView athleteImage
+                +@FXML FlowPane keywordsBox
+                +@FXML  Button returnButton;
+                +@FXML Button leftArrow;
+                +@FXML Button rightArrow;
+                +int currentIndex
 
-        FabriqueIdentifiant -- "1" FabriqueIdentifiant : static
-        TailleComposants -- "1" TailleComposants : static
-
-      }
-
-      package exceptions {
-            class TwiskException extends Exception {
-                TwiskException(String message)
-
+                *@FXML void initialize()
+                *static void setSelectedSportif(Sportif s, List<Sportif> list)
+                *void backToGlobalView()
+                *void showSportif(Sportif s)
             }
 
-          class ArcImpossibleException extends TwiskException {
-          ArcImpossibleException(String message)
-          }
+            class ContextMenu<<java>>
+            class GlobalViewController{
+                +@FXML Label headerLabel
+                +@FXML TextField searchField
+                +@FXML BorderPane rootPane
+                +final ContextMenu suggestionsPopup
+                +boolean isEditionMode
 
-          class IncorrectDelaiEcartException extends TwiskException{
-          IncorrectDelaiEcartException(String message)
-          }
-      }
+                *@FXML public void initialize()
+                *void trierParNom()
+                *void trierParAnnee()
+                *void toggleMode()
+                *void setupEditionContextMenu()
+                *void openModifyPopup()
+                *void deleteSelectedSportif()
+                *void openAddPopup()
+                *void showError(String message)
+                *void handleImport()
+                *void handleExport()
+                *void updateUI()
+                *@FXML void handleSearch()
+                *void showSuggestions(String input)
+                *void selectSportif(Sportif s)
+                *void openDetailView(Sportif s)
+                *static void setSportifsFromDetail(ArrayList<Sportif> updatedList)
+            }
+            GlobalViewController --"1" ContextMenu
 
+            class HBox<<java>>
+            class ListCell<<java>>
+            class SportifCellController {
+                +@FXML Label nameLabel
+                +@FXML ImageView imageView
 
-
-     package vues {
-        interface EventHandler <<java>>
-
-        interface Observateur {
-          void reagir()
+                *SportifCell()
+                *void updateItem(Sportif sportif, boolean empty)
+            }
+            SportifCellController --"1"HBox : root
+            SportifCellController --|> ListCell
         }
 
-        class VBox<<java>>
-        class HBox<<java>>
-        class EcouteurBouton{
-        EcouteurBouton(MondeIG monde)
-        void handle(ActionEvent event)
-        }
-        class Button<<java>>
-        class TilePane<<java>>
-        class Pane<<java>>
-        class Label<<java>>
-        class Line<<java>>
-        class Polyline<<java>>
-        class MenuBar<<java>>
-        class Circle<<java>>
+        package model{
+            class Sportif{
+                +String nom
+                +String sport
+                +int anneeNaissance
+                +String nationalite
+                +String* motsCles
+                +String imagePath
 
-        abstract VueEtapeIG extends VBox {
-          VueEtapeIG(MondeIG monde, EtapeIG etape)
-        }
-
-        class VueActiviteIG extends VueEtapeIG {
-          VueActiviteIG(MondeIG monde, EtapeIG etape)
-
-        }
-        class VueMenu extends MenuBar implements Observateur{
-         VueMenu(MondeIG monde)
-         void reagir()
+                *Sportif(String nom, String sport, int anneeNaissance, String nationalite, String imagePath)
+                *String getNom()
+                *void setNom(String nom)
+                *String getSport()
+                *void setSport(String sport)
+                *int getAnneeNaissance()
+                *void setAnneeNaissance(int anneeNaissance)
+                *String getNationalite()
+                *void setNationalite(String nationalite)
+                *getMotsCles()
+                *String getImagePath()
+                *void setImagePath(String imagePath)
+            }
         }
 
+        package utils{
+            class DummyDataLoader{
+            *static loadDummyData()
+            }
+            class Gson<<gson>>
+            class JsonHandler{
+                +static final Gson gson
 
-        class VueMondeIG implements Observateur {
-          VueMondeIG(MondeIG monde)
-          void reagir()
+                *static void exportToJson(ArrayList<Sportif> sportifs, String filePath)
+                *static ArrayList<Sportif> importFromJson(String filePath)
+            }
+
+            JsonHandler --"1" Gson
+
         }
 
-        class VuePointDeControleIG extends Circle{
-        VuePointDeControleIG(PointDeControleIG point, MondeIG monde)
+        package view{
+            class BorderPane<<java>>
+            class VBox<<java>>
+            class HBox<<java>>
+            class Label<<java>>
+            class ImageView<<java>>
+            class TextField<<java>>
+            class GridPane<<java>>
+            class Button<<java>>
+            class FlowPane<<java>>
+            class detailView <<FXML>>
+
+            detailView --> DetailViewController : fx:controller
+            detailView -up-|> BorderPane
+            detailView --"4" VBox
+            detailView --"*" Label
+            detailView --"1" ImageView
+            detailView --"1" GridPane
+            detailView --"3" HBox
+            detailView --"*" Button
+            detailView --"1" FlowPane
+
+            class globalView <<FXML>>
+            globalView --> GlobalViewController : fx:controller
+            globalView -up-|> BorderPane
+            globalView --"1" VBox
+            globalView --"1" Label
+            globalView --"1" HBox
+            globalView --"1" TextField
+            globalView --"1" Button
+
+            class style<<css>>
+            detailView -up-> style
+            globalView -up-> style
+
+            class SportifCell <<FXML>>  extends HBox
+            SportifCell -left-"1" ImageView
+            SportifCell -left-"1" VBox
+            SportifCell -left-"1" Label
+            SportifCell --> SportifCellController : fx:controller
+
+            class ListView<<java>>
+            globalView --"1" ListView
+
+            class MenuBar <<java>>
+            class Menu <<java>>
+            class MenuItem <<java>>
+            class MenuTab <<FXML>> extends MenuBar
+
+            MenuTab --"*" Menu
+            MenuTab --"*" MenuItem
+
+            globalView -left-> MenuTab
+            detailView -left-> MenuTab
         }
 
-        class VueArcIG extends Pane{
-        VueArcIG(ArcIG arc)
-        void dessinerArc()
-        void setColor(Color color)
-        void setArrowColor(Color color)
-        ArcIG getArc()
-        Line getLigne()
-        Polyline getFleche()
-        }
-        VueArcIG --"1" Polyline
-        VueArcIG --"1" Line
+    DetailViewController --"2" Sportif
+    DetailViewController --"*" Sportif :allSportifs
+    GlobalViewController --"*" Sportif : sportifs
+    GlobalViewController --"*" Sportif :updatedList
+    ListView --"*" Sportif
+    ListCell --"*" Sportif
 
-        class VueOutils implements Observateur {
-          VueOutils(MondeIG monde)
-          void reagir()
-        }
-     }
+
+    }
 
 
 
-     package mondeIG {
-       class SujetObserve {
-       SujetObserve()
-         void ajouterObservateur(Observateur v)
-         void notifierObservateurs()
-       }
-
-       class MondeIG extends SujetObserve implements Iterable{
-         MondeIG()
-         void ajouter(String type)
-         Iterator<EtapeIG> iterator()
-         int numEtapes()
-         Collection<EtapeIG> getEtapes()
-         void ajouter(PointDeControleIG pt1, PointDeControleIG pt2) throws ArcImpossibleException
-         Iterator<ArcIG> iteratorarc()
-         void selectionnerPoint(PointDeControleIG point)
-         void afficherMessageErreur(String message)
-         void gererClicEtape(EtapeIG etape)
-         void supprimerEtapesSelectionnees()
-         void renommerSelection()
-         EtapeIG getEtapeById(String id)
-         void deplacerEtape(String id, double x, double y)
-         void supprimerArcs()
-         void gererClicArc(ArcIG arc)
-         void deselectionnerAll()
-         void marquerCommeEntree()
-         void marquerCommeSortie()
-         void afficherInfos(String message)
-         void setDelai()
-         void setEcart()
-         void addDelaiToActivity(int delai) throws IncorrectDelaiEcartException
-         void addEcartToActivity(int ecart) throws IncorrectDelaiEcartException
-
-       }
-
-
-       abstract class EtapeIG implements Iterable {
-         String nom
-         String identifiant
-         int posX
-         int posY
-         int largeur
-         int hauteur
-         boolean selectionnee
-         boolean estEntree
-         boolean estSortie
-         boolean estActivite
-
-         EtapeIG(String nom, int larg, int haut)
-         boolean isEstActivite()
-         void setEstActivite(boolean estActivite)
-         boolean estEntree()
-         void setEntree(boolean estEntree)
-         boolean estSortie()
-         void setSortie(boolean estSortie)
-         String getNom()
-         String getIdentifiant()
-         int getX()
-         void setX(int x)
-         int getY()
-          void setY(int y)
-          int getLargeur()
-          void setLargeur(int largeur)
-          int getHauteur()
-          void setHauteur(int hauteur)
-          void creerPointsDeControle()
-          Iterator<PointDeControleIG> iterator()
-          getPointsDeControle()
-          void setPointsDeControle(ArrayList<PointDeControleIG> nouveauxPoints)
-          boolean estSelectionnee()
-          void toggleSelection()
-
-       }
-
-       class ActiviteIG {
-       int delai
-        int ecart
-         ActiviteIG(String nom, int larg, int haut)
-         int getDelai()
-         int getEcart()
-         void setDelai(int delai)
-         void setEcart(int ecart)
-       }
-
-       class ArcIG{
-       boolean estSelectionne
-       ArcIG(PointDeControleIG depart, PointDeControleIG arrivee)
-       PointDeControleIG getDepart()
-       PointDeControleIG getArrivee()
-       boolean relie(PointDeControleIG p1, PointDeControleIG p2)
-       boolean estSelectionne()
-       void toggleSelection()
-       String toString()
-       }
-
-       interface Iterable<EtapeIG><<java>>{
-         Iterator<EtapeIG> iterator()
-       }
-
-       class PointDeControleIG {
-       int x
-       int y
-       PointDeControleIG(int x, int y, EtapeIG etape)
-       int getX()
-       int getY()
-       void setX(int x)
-       void setY(int y)
-       }
-     }
-
-VueEtapeIG --"1" Label
-ArcIG --"2" PointDeControleIG
-EtapeIG --"*" PointDeControleIG
-PointDeControleIG --"1" EtapeIG
-VueActiviteIG --"1" HBox
-VueMondeIG --|> Pane
-VueOutils --|> TilePane
-VueOutils -- "*" Button
-
-Button -down- "*" EventHandler : "       "
-
-EcouteurBouton ..|> EventHandler
-EcouteurBouton --"1" MondeIG
-VueMenu --"1" MondeIG
-VuePointDeControleIG --"1" PointDeControleIG
-
-VueEtapeIG - "1" EtapeIG
-
-
-
-SujetObserve "1"-right "*" Observateur
-
-MondeIG --"*" EtapeIG
-MondeIG --"*" EtapeIG
-MondeIG --"1" PointDeControleIG
-MondeIG --"*" ArcIG
-MondeIG --"*" ArcIG
-EtapeIG <|-down- ActiviteIG
 
 }
 @enduml

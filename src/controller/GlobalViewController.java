@@ -42,14 +42,14 @@ public class GlobalViewController {
         sportifListView.getItems().clear();
         sportifListView.getItems().addAll(sportifs);
 
-        sportifListView.setCellFactory(list -> new SportifCell());
+        sportifListView.setCellFactory(list -> new SportifCellController());
 
         // Setup menu actions
-        MenuController.setImportAction(this::handleImport);
-        MenuController.setExportAction(this::handleExport);
-        MenuController.trierParNom(this::trierParNom);
-        MenuController.trierParAnnee(this::trierParAnnee);
-        MenuController.setModeAction(this::toggleMode);
+        MenuTabController.setImportAction(this::handleImport);
+        MenuTabController.setExportAction(this::handleExport);
+        MenuTabController.trierParNom(this::trierParNom);
+        MenuTabController.trierParAnnee(this::trierParAnnee);
+        MenuTabController.setModeAction(this::toggleMode);
 
 
         // Search field: ENTER triggers search
@@ -370,7 +370,7 @@ public class GlobalViewController {
 
     private void openDetailView(Sportif s) {
         DetailViewController.setSelectedSportif(s, sportifs); // Pass both selected and full list
-        Manager.getInstance().switchScene("/view/detail_view.fxml", s.getNom());
+        Manager.getInstance().switchScene("/view/detailView.fxml", s.getNom());
     }
     private static ArrayList<Sportif> updatedSportifsFromDetail = null;
 

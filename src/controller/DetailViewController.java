@@ -42,7 +42,7 @@ public class DetailViewController {
 
     private void backToGlobalView() {
         GlobalViewController.setSportifsFromDetail(new ArrayList<>(allSportifs));
-        Manager.getInstance().switchScene("/view/global_view.fxml", "Collection de Sportifs");
+        Manager.getInstance().switchScene("/view/globalView.fxml", "Collection de Sportifs");
     }
 
 

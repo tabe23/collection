@@ -11,14 +11,14 @@ import model.Sportif;
 
 import java.io.IOException;
 
-public class SportifCell extends ListCell<Sportif> {
+public class SportifCellController extends ListCell<Sportif> {
 
     @FXML private Label nameLabel;
     @FXML private ImageView imageView;
 
     private HBox root;
 
-    public SportifCell() {
+    public SportifCellController() {
         try {
             FXMLLoader loader = new FXMLLoader(getClass().getResource("/view/SportifCell.fxml"));
             loader.setController(this);
