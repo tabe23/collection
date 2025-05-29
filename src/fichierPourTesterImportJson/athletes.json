@@ -1,0 +1,162 @@
+[
+  {
+    "nom": "Usain Bolt",
+    "sport": "Athlétisme",
+    "anneeNaissance": 1986,
+    "nationalite": "Jamaïcaine",
+    "motsCles": ["vitesse", "record", "JO"],
+    "imagePath": "usain.jpeg"
+  },
+  {
+    "nom": "Serena Williams",
+    "sport": "Tennis",
+    "anneeNaissance": 1981,
+    "nationalite": "Américaine",
+    "motsCles": ["grand chelem", "championne", "tennis"],
+    "imagePath": "serena.jpeg"
+  },
+  {
+    "nom": "Lionel Messi",
+    "sport": "Football",
+    "anneeNaissance": 1987,
+    "nationalite": "Argentine",
+    "motsCles": ["Ballon d'Or", "Barça", "GOAT"],
+    "imagePath": "messi.jpeg"
+  },
+  {
+    "nom": "Cristiano Ronaldo",
+    "sport": "Football",
+    "anneeNaissance": 1985,
+    "nationalite": "Portugaise",
+    "motsCles": ["CR7", "Real Madrid", "Ballon d'Or"],
+    "imagePath": "ronaldo.jpeg"
+  },
+  {
+    "nom": "Naomi Osaka",
+    "sport": "Tennis",
+    "anneeNaissance": 1997,
+    "nationalite": "Japonaise",
+    "motsCles": ["US Open", "mental health", "grand chelem"],
+    "imagePath": "osaka.jpeg"
+  },
+  {
+    "nom": "Michael Jordan",
+    "sport": "Basketball",
+    "anneeNaissance": 1963,
+    "nationalite": "Américaine",
+    "motsCles": ["NBA", "Chicago Bulls", "Air Jordan"],
+    "imagePath": "jordan.jpeg"
+  },
+  {
+    "nom": "Pelé",
+    "sport": "Football",
+    "anneeNaissance": 1940,
+    "nationalite": "Brésilienne",
+    "motsCles": ["légende", "Coupe du Monde", "Santos"],
+    "imagePath": "pele.jpeg"
+  },
+  {
+    "nom": "Diego Maradona",
+    "sport": "Football",
+    "anneeNaissance": 1960,
+    "nationalite": "Argentine",
+    "motsCles": ["main de Dieu", "Naples", "légende"],
+    "imagePath": "maradona.jpeg"
+  },
+  {
+    "nom": "Lewis Hamilton",
+    "sport": "Formule 1",
+    "anneeNaissance": 1985,
+    "nationalite": "Britannique",
+    "motsCles": ["Mercedes", "champion du monde", "F1"],
+    "imagePath": "hamilton.jpeg"
+  },
+  {
+    "nom": "Valentino Rossi",
+    "sport": "MotoGP",
+    "anneeNaissance": 1979,
+    "nationalite": "Italienne",
+    "motsCles": ["46", "Yamaha", "champion"],
+    "imagePath": "rossi.jpeg"
+  },
+  {
+    "nom": "Tom Brady",
+    "sport": "Football américain",
+    "anneeNaissance": 1977,
+    "nationalite": "Américaine",
+    "motsCles": ["NFL", "Super Bowl", "quarterback"],
+    "imagePath": "brady.jpeg"
+  },
+  {
+    "nom": "Conor McGregor",
+    "sport": "MMA",
+    "anneeNaissance": 1988,
+    "nationalite": "Irlandaise",
+    "motsCles": ["UFC", "champion", "combattant"],
+    "imagePath": "mcgregor.jpeg"
+  },
+  {
+    "nom": "Ronda Rousey",
+    "sport": "MMA",
+    "anneeNaissance": 1987,
+    "nationalite": "Américaine",
+    "motsCles": ["UFC", "judoka", "championne"],
+    "imagePath": "rousey.jpeg"
+  },
+  {
+    "nom": "Martina Navratilova",
+    "sport": "Tennis",
+    "anneeNaissance": 1956,
+    "nationalite": "Américaine",
+    "motsCles": ["Wimbledon", "légende", "championne"],
+    "imagePath": "navratilova.jpeg"
+  },
+  {
+    "nom": "Allyson Felix",
+    "sport": "Athlétisme",
+    "anneeNaissance": 1985,
+    "nationalite": "Américaine",
+    "motsCles": ["sprint", "JO", "médaille"],
+    "imagePath": "felix.jpeg"
+  },
+  {
+    "nom": "Mikaela Shiffrin",
+    "sport": "Ski alpin",
+    "anneeNaissance": 1995,
+    "nationalite": "Américaine",
+    "motsCles": ["slalom", "JO", "cristal globe"],
+    "imagePath": "shiffrin.jpeg"
+  },
+  {
+    "nom": "Clarisse Agbegnenou",
+    "sport": "Judo",
+    "anneeNaissance": 1992,
+    "nationalite": "Française",
+    "motsCles": ["championne", "or", "judoka"],
+    "imagePath": "clarisse.jpeg"
+  },
+  {
+    "nom": "Yelena Isinbayeva",
+    "sport": "Saut à la perche",
+    "anneeNaissance": 1982,
+    "nationalite": "Russe",
+    "motsCles": ["record", "or", "JO"],
+    "imagePath": "isinbayeva.jpeg"
+  },
+  {
+    "nom": "Hicham El Guerrouj",
+    "sport": "Athlétisme",
+    "anneeNaissance": 1974,
+    "nationalite": "Marocaine",
+    "motsCles": ["1500m", "record", "JO"],
+    "imagePath": "elguerrouj.jpeg"
+  },
+  {
+    "nom": "Haile Gebrselassie",
+    "sport": "Athlétisme",
+    "anneeNaissance": 1973,
+    "nationalite": "Éthiopienne",
+    "motsCles": ["marathon", "record", "légende"],
+    "imagePath": "haile.jpeg"
+  }
+]
